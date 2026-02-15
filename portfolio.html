@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Muhamad Rosikhi | Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --header-bg: #f8f9fa;
+            --section-bg: #f0f4f8;
+            --accent-color: #4a90e2;
+            --accent-hover: #357abd;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --header-bg: #2d2d2d;
+            --section-bg: #242424;
+            --accent-color: #64b5f6;
+            --accent-hover: #42a5f5;
+            --card-bg: #2d2d2d;
+            --shadow: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:first-of-type {
+            margin-top: 80px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--section-bg) 0%, var(--bg-color) 100%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--section-bg);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-photo {
+            flex-shrink: 0;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 5px solid var(--accent-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .skills-container {
+            margin-top: 2rem;
+        }
+
+        .skills-title {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .skill-item {
+            background: var(--card-bg);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .skill-item strong {
+            color: var(--accent-color);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .portfolio-item h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .portfolio-item p {
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--section-bg);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--shadow);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Confirmation Message */
+        .confirmation-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #4caf50;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .confirmation-message.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--header-bg);
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-text p {
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Muhamad Rosikhi</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Halo, Saya Muhamad Rosikhi</h1>
+            <p>Saya seorang Full Stack Developer yang membangun aplikasi web dan mobile yang powerful, scalable, dan user-friendly. Dari front-end hingga back-end, saya siap mewujudkan ide Anda menjadi solusi digital yang berkualitas tinggi.</p>
+            <a href="#contact" class="cta-button">Hubungi Saya</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>Tentang Saya</h2>
+        <div class="about-content">
+            <div class="profile-photo">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Muhamad Rosikhi - Full Stack Developer">
+            </div>
+            <div class="about-text">
+                <p>Perkenalkan, saya <strong>Muhamad Rosikhi</strong>, seorang Full Stack Developer dengan pengalaman lebih dari 5 tahun dalam membangun aplikasi web dan mobile yang scalable dan user-friendly. Passion saya adalah menciptakan solusi teknologi yang tidak hanya powerful secara teknis, tetapi juga mudah digunakan.</p>
+                <p>Saya memiliki keahlian dalam berbagai teknologi modern, dari front-end hingga back-end, database, hingga deployment. Saya selalu mengikuti best practices dan terus belajar teknologi terbaru untuk memberikan solusi terbaik.</p>
+                
+                <div class="skills-container">
+                    <div class="skills-title">🚀 Keahlian Teknis:</div>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <strong>Frontend:</strong> React, Vue.js, Angular, Next.js, HTML5, CSS3, Tailwind
+                        </div>
+                        <div class="skill-item">
+                            <strong>Backend:</strong> Node.js, Express, Python, Django, PHP, Laravel
+                        </div>
+                        <div class="skill-item">
+                            <strong>Database:</strong> MongoDB, PostgreSQL, MySQL, Redis, Firebase
+                        </div>
+                        <div class="skill-item">
+                            <strong>Mobile:</strong> React Native, Flutter, Progressive Web Apps
+                        </div>
+                        <div class="skill-item">
+                            <strong>DevOps:</strong> Docker, Kubernetes, AWS, Google Cloud, CI/CD
+                        </div>
+                        <div class="skill-item">
+                            <strong>Tools:</strong> Git, GitHub, VS Code, Postman, Figma
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2>Portfolio Saya</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <h3>🛒 E-Commerce Platform</h3>
+                <p>Platform e-commerce full-featured dengan payment gateway, inventory management, dan admin dashboard. Menangani 10,000+ transaksi per bulan.</p>
+                <p><strong>Tech Stack:</strong> React, Node.js, MongoDB, Stripe, AWS</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>📱 Social Media App</h3>
+                <p>Aplikasi media sosial dengan real-time chat, stories, dan video streaming. Mendukung 50,000+ active users dengan performa tinggi.</p>
+                <p><strong>Tech Stack:</strong> React Native, Firebase, WebRTC, Redis</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>💼 ERP System</h3>
+                <p>Enterprise Resource Planning system untuk manufaktur dengan modul inventory, procurement, sales, dan accounting terintegrasi.</p>
+                <p><strong>Tech Stack:</strong> Vue.js, Django, PostgreSQL, Docker</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>🏥 Healthcare Dashboard</h3>
+                <p>Dashboard management sistem untuk rumah sakit dengan appointment scheduling, medical records, dan telemedicine features.</p>
+                <p><strong>Tech Stack:</strong> Angular, .NET Core, SQL Server, Azure</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>🎓 Learning Management System</h3>
+                <p>Platform e-learning dengan video streaming, quiz engine, progress tracking, dan certificate generation untuk 20,000+ students.</p>
+                <p><strong>Tech Stack:</strong> Next.js, Express, MongoDB, AWS S3</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>🏦 Fintech API</h3>
+                <p>RESTful API untuk aplikasi fintech dengan multi-currency support, transaction processing, dan comprehensive security measures.</p>
+                <p><strong>Tech Stack:</strong> Node.js, TypeScript, PostgreSQL, Redis, Kubernetes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Hubungi Saya</h2>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nama</label>
+                    <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Masukkan email Anda">
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" required placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Kirim Pesan</button>
+            </form>
+            <div id="confirmationMessage" class="confirmation-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Muhamad Rosikhi. All rights reserved.</p>
+        <p>Dibuat dengan ❤️ dan JavaScript</p>
+    </footer>
+
+    <script>
+        // 1. DARK MODE TOGGLE
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Cek localStorage untuk tema yang tersimpan
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️ Light Mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const theme = htmlElement.getAttribute('data-theme');
+            
+            if (theme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeToggle.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // 2. FORM HANDLING
+        const contactForm = document.getElementById('contactForm');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Mencegah reload halaman
+            
+            // Ambil nilai nama dari form
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value;
+            
+            // Tampilkan pesan konfirmasi
+            confirmationMessage.textContent = `Halo ${name}, pesan Anda berhasil terkirim!`;
+            confirmationMessage.classList.add('show');
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Sembunyikan pesan setelah 5 detik
+            setTimeout(() => {
+                confirmationMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // 3. SMOOTH SCROLL
+        // Smooth scroll sudah diaktifkan via CSS (scroll-behavior: smooth)
+        // Namun untuk kompatibilitas lebih baik, kita tambahkan JavaScript fallback
+        const navLinks = document.querySelectorAll('.nav-links a, .cta-button');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                
+                // Pastikan link menuju section dalam halaman
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetSection = document.querySelector(href);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Animasi saat scroll (bonus feature)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe portfolio items
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
